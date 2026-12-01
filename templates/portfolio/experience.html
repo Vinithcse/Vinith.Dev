@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Experience &amp; Certifications — VINITH.DEV{% endblock %}
+{% block content %}
+<section class="page-hero page-shell"><p class="eyebrow">05 / Experience &amp; learning</p><h1>Where I’ve<br><span class="accent-text">been learning.</span></h1><p class="page-intro">Education, internships, and certification details. Durations are shown only where they were provided.</p></section>
+<section class="section page-shell"><div class="timeline">{% for item in experiences %}<article class="timeline-item"><div class="timeline-marker" aria-hidden="true"></div><div class="timeline-content"><div class="timeline-heading"><div><span class="eyebrow">{{ item.get_kind_display }}</span><h2>{{ item.title }}</h2></div>{% if item.period_label %}<span class="timeline-period">{{ item.period_label }}</span>{% endif %}</div><p class="timeline-org">{{ item.organization }}</p>{% if item.description %}<p class="timeline-description">{{ item.description }}</p>{% endif %}</div></article>{% empty %}<p class="empty-note">Add education, internships, or certifications from the dashboard.</p>{% endfor %}</div></section>
+{% endblock %}

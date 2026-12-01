@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Vinith E — Computer Science and Engineering student building with Python and Django.">
+  <title>{% block title %}VINITH.DEV — Vinith E{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner page-shell">
+      <a class="brand" href="{% url 'home' %}" aria-label="VINITH.DEV home">
+        <span class="brand-mark" aria-hidden="true">V.</span>
+        <span>VINITH<span class="brand-dot">.</span>DEV</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'services' %}"{% if request.resolver_match.url_name == 'services' %} aria-current="page"{% endif %}>Services</a>
+        <a href="{% url 'skills' %}"{% if request.resolver_match.url_name == 'skills' %} aria-current="page"{% endif %}>Skills</a>
+        <a href="{% url 'projects' %}"{% if request.resolver_match.url_name == 'projects' %} aria-current="page"{% endif %}>Projects</a>
+        <a href="{% url 'experience' %}"{% if request.resolver_match.url_name == 'experience' %} aria-current="page"{% endif %}>Experience</a>
+        <a class="nav-contact" href="{% url 'contact' %}"{% if request.resolver_match.url_name == 'contact' %} aria-current="page"{% endif %}>Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% if messages %}
+      <div class="page-shell message-stack" aria-live="polite">
+        {% for message in messages %}<p class="flash-message flash-{{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-main">
+      <div>
+        <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">V.</span><span>VINITH<span class="brand-dot">.</span>DEV</span></a>
+        <p class="footer-note">A student portfolio by Vinith E.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{% url 'contact' %}">Get in touch <span aria-hidden="true">↗</span></a>
+        <a href="/admin/">Dashboard <span aria-hidden="true">↗</span></a>
+        {% if PORTFOLIO_GITHUB_URL %}<a href="{{ PORTFOLIO_GITHUB_URL }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if PORTFOLIO_LINKEDIN_URL %}<a href="{{ PORTFOLIO_LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    </div>
+    <div class="page-shell footer-bottom"><span>© {% now "Y" %} Vinith E</span><span>Built with Django</span></div>
+  </footer>
+</body>
+</html>

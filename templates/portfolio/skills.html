@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Skills — VINITH.DEV{% endblock %}
+{% block content %}
+<section class="page-hero page-shell"><p class="eyebrow">03 / Skills</p><h1>A toolkit that’s<br><span class="accent-text">growing.</span></h1><p class="page-intro">Technologies I’m learning and practicing through my degree and projects. This list is managed in the dashboard.</p></section>
+<section class="section page-shell skills-page">{% for group in grouped_skills %}<div class="skills-group"><div class="skills-group-title"><span class="eyebrow">0{{ forloop.counter }} / Toolkit</span><h2>{{ group.label }}</h2></div><ul class="skills-large-list">{% for skill in group.entries %}<li><span>{{ skill.name }}</span>{% if skill.note %}<span>{{ skill.note }}</span>{% else %}<span class="skill-category">In practice</span>{% endif %}</li>{% endfor %}</ul></div>{% empty %}<p class="empty-note">Skills will appear here when added in the dashboard.</p>{% endfor %}</section>
+{% endblock %}

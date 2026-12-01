@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Services — VINITH.DEV{% endblock %}
+{% block content %}
+<section class="page-hero page-shell"><p class="eyebrow">02 / Services</p><h1>Areas I’m<br><span class="accent-text">building in.</span></h1><p class="page-intro">These focus areas reflect my current learning and project work with Django and frontend fundamentals.</p></section>
+<section class="section page-shell"><div class="service-list">{% for service in services %}<article class="service-row"><span class="service-row-index">0{{ forloop.counter }}</span><div><h2>{{ service.title }}</h2><p>{{ service.summary }}</p>{% if service.description %}<p class="service-detail">{{ service.description }}</p>{% endif %}</div><span class="service-arrow" aria-hidden="true">↗</span></article>{% empty %}<p class="empty-note">No service areas are listed yet. Add them in the dashboard.</p>{% endfor %}</div></section>
+{% endblock %}

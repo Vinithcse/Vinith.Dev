@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}VINITH.DEV — Vinith E | Django Developer Portfolio{% endblock %}
+{% block content %}
+<section class="hero page-shell">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> B.E. CSE student · 2023–2027</p>
+    <h1>Learning by<br><span class="accent-text">building.</span></h1>
+    <p class="hero-lede">I’m Vinith E, a Computer Science and Engineering student exploring web development with Python and Django.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{% url 'projects' %}">Explore projects <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{% url 'about' %}">More about me <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-meta"><span>Based on learning &amp; practice</span><span class="meta-line"></span><span>Python / Django</span></div>
+  </div>
+  <div class="hero-art" aria-label="A snapshot of Vinith's current developer toolkit">
+    <div class="code-window">
+      <div class="window-bar"><span class="window-lights"><i></i><i></i><i></i></span><span>vinith.py</span><span class="window-lock" aria-hidden="true">◈</span></div>
+      <div class="code-content" aria-hidden="true">
+        <p><span class="code-muted">01</span> <span class="code-purple">class</span> <span class="code-lime">Vinith</span>:</p>
+        <p><span class="code-muted">02</span> &nbsp; name = <span class="code-coral">"Vinith E"</span></p>
+        <p><span class="code-muted">03</span> &nbsp; degree = <span class="code-coral">"B.E. CSE"</span></p>
+        <p><span class="code-muted">04</span> &nbsp; focus = [</p>
+        <p><span class="code-muted">05</span> &nbsp; &nbsp; <span class="code-coral">"Python"</span>, <span class="code-coral">"Django"</span>,</p>
+        <p><span class="code-muted">06</span> &nbsp; &nbsp; <span class="code-coral">"the next project"</span></p>
+        <p><span class="code-muted">07</span> &nbsp; ]</p>
+        <p><span class="code-muted">08</span> &nbsp; <span class="code-comment"># learn, build, repeat</span></p>
+      </div>
+      <div class="window-status"><span><i class="status-dot"></i> Open to learning</span><span>UTF-8</span></div>
+    </div>
+    <span class="hero-index">01 / PORTFOLIO</span>
+    <span class="hero-decoration" aria-hidden="true">✳</span>
+  </div>
+</section>
+
+<section class="intro-strip">
+  <div class="page-shell intro-inner"><span class="eyebrow">Currently</span><p>Studying at <strong>The Kavery Engineering College</strong> and building projects with <strong>Python + Django</strong>.</p><a class="arrow-link" href="{% url 'experience' %}" aria-label="See education and experience">↗</a></div>
+</section>
+
+<section class="section page-shell">
+  <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects in progress<br>&amp; practice<span class="accent-text">.</span></h2></div><a class="text-link desktop-link" href="{% url 'projects' %}">All projects <span aria-hidden="true">→</span></a></div>
+  {% if projects %}<div class="project-grid">
+    {% for project in projects %}<article class="project-card">
+      <div class="project-card-top"><span class="project-number">0{{ forloop.counter }}</span><span class="status-pill status-{{ project.status }}">{{ project.get_status_display }}</span></div>
+      <h3>{{ project.title }}</h3><p>{{ project.summary }}</p>
+      <ul class="tag-list" aria-label="Technologies">{% for tech in project.technology_list %}<li>{{ tech }}</li>{% endfor %}</ul>
+      <div class="project-links">{% if project.repository_url %}<a href="{{ project.repository_url }}" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a>{% endif %}{% if project.live_url %}<a href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Live project <span aria-hidden="true">↗</span></a>{% endif %}{% if not project.repository_url and not project.live_url %}<span class="muted-note">Links can be added later</span>{% endif %}</div>
+    </article>{% endfor %}
+  </div>{% else %}<p class="empty-note">Project entries will appear here when added in the dashboard.</p>{% endif %}
+  <a class="text-link mobile-link" href="{% url 'projects' %}">All projects <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="section section-muted">
+  <div class="page-shell split-section"><div><p class="eyebrow">A growing toolkit</p><h2>Curiosity, one<br>skill at a time<span class="accent-text">.</span></h2><p class="section-copy">Tools and technologies I’m learning and using in personal projects.</p><a class="text-link" href="{% url 'skills' %}">Explore all skills <span aria-hidden="true">→</span></a></div>
+    {% if skills %}<ul class="skill-list">{% for skill in skills %}<li><span>{{ skill.name }}</span><span class="skill-category">{{ skill.get_category_display }}</span></li>{% endfor %}</ul>{% else %}<p class="empty-note">Skills will appear here when added in the dashboard.</p>{% endif %}
+  </div>
+</section>
+
+<section class="section page-shell">
+  <div class="section-heading"><div><p class="eyebrow">Focus areas</p><h2>What I’m working<br>towards<span class="accent-text">.</span></h2></div><a class="text-link desktop-link" href="{% url 'services' %}">View service areas <span aria-hidden="true">→</span></a></div>
+  {% if services %}<div class="service-grid">{% for service in services %}<article class="service-card"><span class="service-index">0{{ forloop.counter }} / FOCUS</span><h3>{{ service.title }}</h3><p>{{ service.summary }}</p></article>{% endfor %}</div>{% else %}<p class="empty-note">Focus areas can be added in the dashboard.</p>{% endif %}
+  <a class="text-link mobile-link" href="{% url 'services' %}">View service areas <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="cta-band"><div class="page-shell cta-inner"><div><p class="eyebrow">Have a project idea?</p><h2>Let’s start a<br>conversation<span class="accent-text">.</span></h2></div><a class="button button-light" href="{% url 'contact' %}">Contact me <span aria-hidden="true">↗</span></a></div></section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Contact — VINITH.DEV{% endblock %}
+{% block content %}
+<section class="page-hero page-shell"><p class="eyebrow">06 / Contact</p><h1>Have something<br>in <span class="accent-text">mind?</span></h1><p class="page-intro">Send a note using the form. Contact details appear here only after they’re configured.</p></section>
+<section class="section page-shell contact-layout">
+  <div class="contact-aside"><p class="eyebrow">Start a conversation</p><h2>Good things<br>start with a<br>hello<span class="accent-text">.</span></h2><p>Use the form and your message will be saved privately in the portfolio dashboard.</p><div class="contact-details">{% if contact_email %}<p><span>Email</span><a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>{% endif %}{% if contact_phone %}<p><span>Phone</span><a href="tel:{{ contact_phone }}">{{ contact_phone }}</a></p>{% endif %}{% if contact_location %}<p><span>Location</span><span>{{ contact_location }}</span></p>{% endif %}{% if not contact_email and not contact_phone and not contact_location %}<p class="muted-note">Public contact details are not configured yet.</p>{% endif %}</div></div>
+  <form class="contact-form" method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-field"><label for="id_name">Your name</label>{{ form.name }}{% for error in form.name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+    <div class="form-field"><label for="id_email">Email address</label>{{ form.email }}{% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+    <div class="form-field"><label for="id_subject">Subject</label>{{ form.subject }}{% for error in form.subject.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+    <div class="form-field"><label for="id_message">Message</label>{{ form.message }}{% for error in form.message.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+    <div class="honeypot" aria-hidden="true">{{ form.website }}</div>
+    {% for error in form.website.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="button button-primary" type="submit">Send message <span aria-hidden="true">↗</span></button>
+    <p class="form-footnote">Please don’t include sensitive personal information in your message.</p>
+  </form>
+</section>
+{% endblock %}
