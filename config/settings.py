@@ -40,7 +40,7 @@ SECRET_KEY = os.environ.get(
 )
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1", "vinithportfolio.vercel.app").split(",")
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,vinithportfolio.vercel.app").split(",")
     if host.strip()
 ]
 CSRF_TRUSTED_ORIGINS = [
