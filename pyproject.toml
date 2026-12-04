@@ -1,0 +1,12 @@
+[project]
+name = "vinith-dev"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django>=5.2,<5.3",
+    "dj-database-url>=2.3,<3",
+    "psycopg[binary]>=3.2,<4",
+]
+
+[tool.vercel.scripts]
+build = 'if [ -n "$DATABASE_URL_UNPOOLED" ]; then DATABASE_URL="$DATABASE_URL_UNPOOLED" python manage.py migrate --noinput; elif [ -n "$POSTGRES_URL_NON_POOLING" ]; then DATABASE_URL="$POSTGRES_URL_NON_POOLING" python manage.py migrate --noinput; else echo "A direct PostgreSQL URL is required for deployment migrations." >&2; exit 1; fi'

@@ -1,6 +1,6 @@
 # VINITH.DEV — Django portfolio
 
-A responsive, dark developer portfolio for Vinith E. It uses Django templates, SQLite, and Django admin. Initial content comes only from the details supplied for the portfolio; contact details and social URLs are blank until configured.
+A responsive, dark developer portfolio for Vinith E. It uses Django templates, SQLite locally, PostgreSQL on Vercel, and Django admin. Initial content comes only from the details supplied for the portfolio; contact details and social URLs are blank until configured.
 
 ## Run it in VS Code on Windows
 
@@ -95,6 +95,18 @@ python manage.py runserver
 ```
 
 `makemigrations` records model changes as migration files. `migrate` applies those changes to the database. The first migration inserts the starter content, so it appears as soon as migrations finish.
+
+## Vercel production database
+
+Vercel runs Django as a serverless function, so the deployment's SQLite file is not a writable, persistent database. Connect a PostgreSQL database before deploying this project:
+
+1. In the Vercel project, open **Storage** or the **Marketplace** and add the Neon Postgres integration. Choose its Free plan and connect it to `vinith-dev`.
+2. Confirm that the Production environment receives `DATABASE_URL` and `DATABASE_URL_UNPOOLED` from the integration. The app uses the pooled URL for requests and the direct URL for migrations.
+3. Keep these Django variables in the Vercel Production environment: `DJANGO_DEBUG=False`, `DJANGO_ALLOWED_HOSTS=vinith-dev.vercel.app`, and `DJANGO_CSRF_TRUSTED_ORIGINS=https://vinith-dev.vercel.app`. Keep `DJANGO_SECRET_KEY` private.
+4. Push to the `main` branch. `pyproject.toml` runs Django migrations during the Vercel build.
+5. To create the production admin login, install the Vercel CLI, link this folder to the `vinith-dev` project with `vercel link`, then run `vercel env run -e production -- python manage.py createsuperuser` from this folder. This command uses Production variables without writing them to a local `.env` file.
+
+The project also accepts `POSTGRES_URL` and `POSTGRES_URL_NON_POOLING` for compatible Postgres integrations. Preview deployments need their own database branch or variables before they can run migrations.
 
 ## Before deployment
 
