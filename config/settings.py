@@ -40,7 +40,7 @@ SECRET_KEY = os.environ.get(
 )
 allowed_hosts = os.environ.get(
     "DJANGO_ALLOWED_HOSTS",
-    "localhost,127.0.0.1" if DEBUG else "",
+    "localhost,127.0.0.1,vinith-dev.onrender.com" if DEBUG else "",
 )
 ALLOWED_HOSTS = [host.strip() for host in allowed_hosts.split(",") if host.strip()]
 for variable_name in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
